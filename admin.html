@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA | Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --gold:#d6ad60;
+  --bg:#090909;
+  --panel:#151515;
+  --text:#fff;
+  --muted:#aaa;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px;
+  border-bottom:1px solid #333;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {color:var(--gold);font-size:23px;font-weight:bold;letter-spacing:3px}
+main {max-width:850px;margin:30px auto;padding:16px}
+h1 {font-size:25px}
+h2 {color:var(--gold);font-size:19px}
+p {color:var(--muted);line-height:1.6}
+.card {
+  background:var(--panel);
+  border:1px solid #333;
+  border-radius:12px;
+  padding:20px;
+  margin:18px 0;
+}
+label {display:block;margin:15px 0 7px;font-size:14px}
+input {
+  width:100%;
+  padding:13px;
+  border:1px solid #444;
+  background:#080808;
+  color:white;
+  border-radius:7px;
+}
+button {
+  padding:12px 18px;
+  background:var(--gold);
+  color:#111;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px;
+}
+button.secondary {background:#333;color:white}
+button:disabled {opacity:.5;cursor:not-allowed}
+.hidden {display:none}
+.status {margin-top:12px;font-size:14px;color:var(--gold)}
+.note {
+  background:#211b10;
+  border:1px solid #66502b;
+  padding:12px;
+  border-radius:8px;
+  color:#e6d2a8;
+  font-size:13px;
+  line-height:1.6;
+}
+small {color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VELORA</div>
+  <button class="secondary hidden" id="logoutBtn" onclick="logout()">Log out</button>
+</header>
+
+<main>
+  <section id="loginSection" class="card">
+    <h1>Administrator Login</h1>
+    <p>Sign in with your authorized VELORA administrator account.</p>
+
+    <label>Email address</label>
+    <input id="email" type="email" placeholder="Admin email">
+
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">Sign In</button>
+    <div id="loginStatus" class="status"></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <h1>Administration</h1>
+    <p>Manage VELORA payment receiving details.</p>
+
+    <div class="card">
+      <h2>Cryptocurrency Wallets</h2>
+      <p>Add your public receiving addresses. Each address must match its network.</p>
+
+      <label>USDT — TRC20</label>
+      <input id="usdt" placeholder="USDT TRC20 receiving address">
+
+      <label>USDC — Solana</label>
+      <input id="usdcSol" placeholder="USDC Solana receiving address">
+
+      <label>USDC — BEP20</label>
+      <input id="usdcBep" placeholder="USDC BEP20 receiving address">
+
+      <label>BTC — Bitcoin</label>
+      <input id="btc" placeholder="Bitcoin receiving address">
+
+      <div class="note">
+        Payment activation is intentionally disabled for now. First we must finish crypto price quotes and independent blockchain payment verification.
+      </div>
+
+      <button id="saveCrypto" onclick="saveCrypto()">Save Wallet Addresses</button>
+      <div id="cryptoStatus" class="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Grey Bank Transfer</h2>
+      <p>Bank details can be configured here when the appropriate marketplace collection authorization is confirmed.</p>
+
+      <label>Bank name</label>
+      <input id="bankName" placeholder="Bank name">
+
+      <label>Account name</label>
+      <input id="accountName" placeholder="Account holder">
+
+      <label>Account number</label>
+      <input id="accountNumber" placeholder="Account number">
+
+      <div class="note">
+        Grey transfers remain disabled until marketplace collection authorization and the payment verification process are confirmed. A personal account alone does not establish authorization to collect marketplace funds.
+      </div>
+
+      <button id="saveGrey" onclick="saveGrey()">Save Grey Details</button>
+      <div id="greyStatus" class="status"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+// VELORA Supabase connection
+const SUPABASE_URL = "https://madihfkehzajysbfdpkk.supabase.co";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+let adminUser = null;
+
+function message(id, text) {
+  document.getElementById(id).textContent = text;
+}
+
+async function login() {
+  message("loginStatus", "Signing in...");
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const {data, error} = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message("loginStatus", error.message);
+    return;
+  }
+
+  if (data.user?.app_metadata?.role !== "admin") {
+    await client.auth.signOut();
+    message("loginStatus", "Access denied. Administrator permission is required.");
+    return;
+  }
+
+  adminUser = data.user;
+  document.getElementById("loginSection").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("logoutBtn").classList.remove("hidden");
+
+  await loadSettings();
+}
+
+async function logout() {
+  await client.auth.signOut();
+  location.reload();
+}
+
+async function loadSettings() {
+  const {data, error} = await client
+    .from("payment_settings")
+    .select("*");
+
+  if (error) {
+    message("cryptoStatus", "Could not load settings: " + error.message);
+    return;
+  }
+
+  const find = (method, currency, network) =>
+    data.find(row =>
+      row.method === method &&
+      row.currency === currency &&
+      (row.network || "") === (network || "")
+    );
+
+  const usdt = find("crypto","USDT","TRC20");
+  const usdcSol = find("crypto","USDC","SOLANA");
+  const usdcBep = find("crypto","USDC","BEP20");
+  const btc = find("crypto","BTC","BITCOIN");
+
+  document.getElementById("usdt").value = usdt?.wallet_address || "";
+  document.getElementById("usdcSol").value = usdcSol?.wallet_address || "";
+  document.getElementById("usdcBep").value = usdcBep?.wallet_address || "";
+  document.getElementById("btc").value = btc?.wallet_address || "";
+
+  const grey = find("grey_bank_transfer","USD","");
+  document.getElementById("bankName").value = grey?.bank_name || "";
+  document.getElementById("accountName").value = grey?.account_name || "";
+  document.getElementById("accountNumber").value = grey?.account_number || "";
+}
+
+async function saveRow(method, currency, network, fields) {
+  const {data, error} = await client
+    .from("payment_settings")
+    .select("id")
+    .eq("method", method)
+    .eq("currency", currency)
+    .is("network", network ? undefined : null);
+
+  // For network-specific settings, filter by exact network.
+  let existing = data;
+  if (network) {
+    const result = await client
+      .from("payment_settings")
+      .select("id")
+      .eq("method", method)
+      .eq("currency", currency)
+      .eq("network", network);
+    if (result.error) throw result.error;
+    existing = result.data;
+  } else if (error) {
+    throw error;
+  }
+
+  const payload = {
+    method,
+    currency,
+    network: network || null,
+    active: false,
+    ...fields
+  };
+
+  if (existing && existing.length) {
+    const result = await client
+      .from("payment_settings")
+      .update(payload)
+      .eq("id", existing[0].id);
+    if (result.error) throw result.error;
+  } else {
+    const result = await client
+      .from("payment_settings")
+      .insert(payload);
+    if (result.error) throw result.error;
+  }
+}
+
+async function saveCrypto() {
+  const button = document.getElementById("saveCrypto");
+  button.disabled = true;
+  message("cryptoStatus", "Saving wallet addresses...");
+
+  try {
+    await saveRow("crypto","USDT","TRC20",{
+      wallet_address: document.getElementById("usdt").value.trim()
+    });
+
+    await saveRow("crypto","USDC","SOLANA",{
+      wallet_address: document.getElementById("usdcSol").value.trim()
+    });
+
+    await saveRow("crypto","USDC","BEP20",{
+      wallet_address: document.getElementById("usdcBep").value.trim()
+    });
+
+    await saveRow("crypto","BTC","BITCOIN",{
+      wallet_address: document.getElementById("btc").value.trim()
+    });
+
+    message("cryptoStatus","Wallet settings saved. All crypto methods remain disabled.");
+  } catch (error) {
+    message("cryptoStatus","Save failed: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function saveGrey() {
+  const button = document.getElementById("saveGrey");
+  button.disabled = true;
+  message("greyStatus","Saving Grey details...");
+
+  try {
+    await saveRow("grey_bank_transfer","USD","",{
+      bank_name: document.getElementById("bankName").value.trim(),
+      account_name: document.getElementById("accountName").value.trim(),
+      account_number: document.getElementById("accountNumber").value.trim()
+    });
+
+    message("greyStatus","Grey details saved, but the method remains disabled.");
+  } catch (error) {
+    message("greyStatus","Save failed: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// Restore an existing administrator session.
+(async function restoreSession() {
+  const {data} = await client.auth.getSession();
+  const user = data.session?.user;
+
+  if (user?.app_metadata?.role === "admin") {
+    adminUser = user;
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("logoutBtn").classList.remove("hidden");
+    await loadSettings();
+  }
+})();
+</script>
+</body>
+</html>
