@@ -233,6 +233,43 @@ async function loadSettings() {
 }
 
 async function saveRow(method, currency, network, fields) {
+  let query = client
+    .from("payment_settings")
+    .select("id")
+    .eq("method", method)
+    .eq("currency", currency);
+
+  query = network
+    ? query.eq("network", network)
+    : query.is("network", null);
+
+  const { data, error } = await query.limit(1);
+
+  if (error) throw error;
+
+  const payload = {
+    method,
+    currency,
+    network: network || null,
+    active: false,
+    ...fields
+  };
+
+  if (data && data.length) {
+    const { error: updateError } = await client
+      .from("payment_settings")
+      .update(payload)
+      .eq("id", data[0].id);
+
+    if (updateError) throw updateError;
+  } else {
+    const { error: insertError } = await client
+      .from("payment_settings")
+      .insert(payload);
+
+    if (insertError) throw insertError;
+  }
+}
   const {data, error} = await client
     .from("payment_settings")
     .select("id")
