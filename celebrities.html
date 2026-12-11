@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Icons | VELORA</title>
+<meta name="description" content="Discover exclusive celebrity experiences and direct access to global icons with VELORA.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold:#d6ad60;
+  --black:#080808;
+  --white:#f7f4ed;
+  --muted:#aaa49a;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+}
+a {color:inherit;text-decoration:none}
+header {
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,8,8,.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(214,173,96,.18);
+}
+nav {
+  max-width:1200px;margin:auto;padding:20px 5%;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;letter-spacing:5px;color:var(--gold);
+}
+.navlinks {display:flex;gap:25px;font-size:12px;letter-spacing:1px}
+.navlinks a:hover {color:var(--gold)}
+.hero {
+  min-height:440px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:90px 20px;
+  background:
+    linear-gradient(rgba(5,5,5,.55),rgba(5,5,5,.88)),
+    url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1800&q=85') center/cover;
+  position:relative;
+}
+.hero:after {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 5%,rgba(0,0,0,.45) 100%);
+}
+.hero-content {position:relative;z-index:1;max-width:750px}
+.eyebrow {
+  color:var(--gold);font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:20px;
+}
+h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,8vw,82px);
+  font-weight:400;line-height:1.02;margin-bottom:22px;
+}
+h1 span {color:var(--gold);font-style:italic}
+.hero p {color:#d0cbc2;line-height:1.8;font-size:14px}
+main {max-width:1200px;margin:auto;padding:75px 5% 100px}
+.section-heading {text-align:center;margin-bottom:38px}
+.section-heading h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:44px;font-weight:400;margin-bottom:12px;
+}
+.section-heading p {color:var(--muted);font-size:13px;line-height:1.7}
+.search-area {
+  display:flex;gap:12px;max-width:650px;margin:0 auto 55px;
+}
+.search-area input {
+  flex:1;min-width:0;padding:16px 18px;
+  background:#141311;border:1px solid #39332a;
+  color:white;outline:none;font:inherit;
+}
+.search-area input:focus {border-color:var(--gold)}
+.search-area button {
+  padding:0 24px;background:var(--gold);color:#100e0a;
+  border:0;font-weight:700;letter-spacing:1px;cursor:pointer;
+}
+.empty-state {
+  max-width:760px;margin:auto;text-align:center;
+  padding:65px 25px;background:linear-gradient(145deg,#171512,#0d0c0b);
+  border:1px solid rgba(214,173,96,.25);
+}
+.empty-icon {font-size:35px;color:var(--gold);margin-bottom:20px}
+.empty-state h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;font-weight:400;margin-bottom:14px;
+}
+.empty-state p {color:var(--muted);font-size:13px;line-height:1.9}
+.gold-line {width:55px;height:1px;background:var(--gold);margin:22px auto}
+.note {
+  margin-top:22px;color:var(--gold);font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.feature {
+  margin-top:85px;padding:55px 25px;text-align:center;
+  background:linear-gradient(120deg,rgba(214,173,96,.12),rgba(15,14,12,.8));
+  border:1px solid rgba(214,173,96,.18);
+}
+.feature h2 {
+  font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;
+  margin-bottom:15px;
+}
+.feature p {color:var(--muted);font-size:13px;line-height:1.8}
+footer {
+  border-top:1px solid rgba(214,173,96,.18);
+  padding:35px 5%;text-align:center;color:#777;font-size:11px;
+}
+footer .logo {margin-bottom:12px}
+@media(max-width:700px) {
+  nav {align-items:flex-start;gap:15px;flex-direction:column}
+  .navlinks {gap:15px;flex-wrap:wrap;font-size:10px}
+  .hero {min-height:380px}
+  main {padding-top:55px}
+  .search-area {flex-direction:column}
+  .search-area button {padding:15px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <nav>
+    <a class="logo" href="index.html">VELORA</a>
+    <div class="navlinks">
+      <a href="index.html">HOME</a>
+      <a href="celebrities.html">CELEBRITIES</a>
+      <a href="events.html">EVENTS</a>
+      <a href="shop.html">COLLECTIONS</a>
+      <a href="booking.html">EXPERIENCES</a>
+      <a href="account.html">ACCOUNT</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">The VELORA Collection</div>
+    <h1>Meet the <span>Icons.</span></h1>
+    <p>
+      Discover remarkable personalities, explore exclusive experiences
+      and unlock opportunities to connect with the names you admire.
+      A world of extraordinary access begins here.
+    </p>
+  </div>
+</section>
+
+<main>
+  <div class="section-heading">
+    <div class="eyebrow">Discover. Connect. Experience.</div>
+    <h2>Our Global Icons</h2>
+    <p>Explore our curated collection of celebrity profiles.</p>
+  </div>
+
+  <div class="search-area">
+    <input type="search" id="celebritySearch"
+      placeholder="Search celebrity names or categories..."
+      aria-label="Search celebrities">
+    <button type="button" onclick="searchProfiles()">SEARCH</button>
+  </div>
+
+  <section class="empty-state" id="profileArea">
+    <div class="empty-icon">✦</div>
+    <h3>Something Extraordinary Is Coming</h3>
+    <div class="gold-line"></div>
+    <p>
+      Our celebrity collection is currently being prepared.
+      Verified profiles and authorized experiences will appear here
+      as they become available.
+    </p>
+    <div class="note">Only verified and authorized listings</div>
+  </section>
+
+  <section class="feature">
+    <div class="eyebrow">Beyond the Ordinary</div>
+    <h2>Your World. Your Icons.</h2>
+    <p>
+      From exclusive appearances to unforgettable fan experiences,
+      VELORA is creating a new way to connect with global talent.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">VELORA</div>
+  <p>Direct Access to Global Icons.</p>
+  <p style="margin-top:12px">© 2026 VELORA. All rights reserved.</p>
+</footer>
+
+<script>
+function searchProfiles() {
+  const term = document.getElementById('celebritySearch').value.trim();
+  const area = document.getElementById('profileArea');
+
+  if (!term) {
+    area.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  area.innerHTML = `
+    <div class="empty-icon">✦</div>
+    <h3>Profile Not Yet Available</h3>
+    <div class="gold-line"></div>
+    <p>
+      We couldn't find a published profile for
+      <strong>${escapeText(term)}</strong>.
+      Our verified celebrity collection is still being prepared.
+    </p>
+    <div class="note">Please check again soon</div>
+  `;
+}
+function escapeText(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  })[char]);
+}
+</script>
+</body>
+</html>
