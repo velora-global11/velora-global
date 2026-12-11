@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exclusive Events | VELORA</title>
+<meta name="description" content="Discover exclusive celebrity events, VIP access and unforgettable experiences with VELORA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d6ad60;--black:#080808;--white:#f7f4ed;--muted:#aaa49a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.93);backdrop-filter:blur(18px);border-bottom:1px solid rgba(214,173,96,.18)}
+nav{max-width:1200px;margin:auto;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:5px;color:var(--gold)}
+.navlinks{display:flex;gap:23px;font-size:11px;letter-spacing:1px}
+.navlinks a:hover{color:var(--gold)}
+.hero{min-height:470px;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px;background:linear-gradient(rgba(5,5,5,.5),rgba(5,5,5,.88)),url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1800&q=85') center/cover;position:relative}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent,rgba(0,0,0,.4))}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:20px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,8vw,82px);font-weight:400;line-height:1.05;margin-bottom:20px}
+h1 span{color:var(--gold);font-style:italic}
+.hero p{color:#d0cbc2;font-size:14px;line-height:1.9}
+main{max-width:1200px;margin:auto;padding:75px 5% 100px}
+.heading{text-align:center;margin-bottom:40px}
+.heading h2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:400;margin-bottom:12px}
+.heading p{color:var(--muted);font-size:13px;line-height:1.8}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:45px}
+.filters button{background:#141311;border:1px solid #39332a;color:#d9d3c8;padding:12px 20px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:1px}
+.filters button.active,.filters button:hover{background:var(--gold);color:#100e0a;border-color:var(--gold)}
+.empty{max-width:760px;margin:auto;text-align:center;padding:65px 25px;background:linear-gradient(145deg,#171512,#0d0c0b);border:1px solid rgba(214,173,96,.25)}
+.star{font-size:35px;color:var(--gold);margin-bottom:20px}
+.empty h3{font-family:'Cormorant Garamond',serif;font-size:35px;font-weight:400;margin-bottom:15px}
+.empty p{color:var(--muted);font-size:13px;line-height:1.9}
+.line{width:55px;height:1px;background:var(--gold);margin:22px auto}
+.note{color:var(--gold);font-size:10px;letter-spacing:2px;margin-top:20px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:65px}
+.category{min-height:190px;padding:30px 22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=700&q=80') center/cover;border:1px solid rgba(214,173,96,.2)}
+.category:nth-child(2){background-image:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80')}
+.category:nth-child(3){background-image:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80')}
+.category h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:400}
+.category p{font-size:11px;color:#ccc;margin-top:7px}
+footer{border-top:1px solid rgba(214,173,96,.18);padding:35px 5%;text-align:center;color:#777;font-size:11px}
+footer .logo{margin-bottom:12px}
+@media(max-width:700px){nav{align-items:flex-start;gap:15px;flex-direction:column}.navlinks{gap:13px;flex-wrap:wrap;font-size:10px}.hero{min-height:380px}.categories{grid-template-columns:1fr}main{padding-top:55px}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a class="logo" href="index.html">VELORA</a>
+<div class="navlinks">
+<a href="index.html">HOME</a>
+<a href="celebrities.html">CELEBRITIES</a>
+<a href="events.html">EVENTS</a>
+<a href="shop.html">COLLECTIONS</a>
+<a href="booking.html">EXPERIENCES</a>
+<a href="account.html">ACCOUNT</a>
+</div>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">The World of Exclusive Access</div>
+<h1>Moments Worth <span>Remembering.</span></h1>
+<p>Discover extraordinary occasions, premium entertainment and unforgettable opportunities to experience the world of global icons.</p>
+</div>
+</section>
+
+<main>
+<section class="heading">
+<div class="eyebrow">The VELORA Event Collection</div>
+<h2>Exclusive Events</h2>
+<p>Explore experiences designed to bring fans closer to extraordinary moments.</p>
+</section>
+
+<div class="filters">
+<button class="active" onclick="chooseFilter(this,'All Events')">ALL EVENTS</button>
+<button onclick="chooseFilter(this,'Concerts')">CONCERTS</button>
+<button onclick="chooseFilter(this,'VIP Experiences')">VIP EXPERIENCES</button>
+<button onclick="chooseFilter(this,'Meet & Greet')">MEET & GREET</button>
+</div>
+
+<section class="empty" id="eventArea">
+<div class="star">✦</div>
+<h3>New Experiences Are Coming</h3>
+<div class="line"></div>
+<p>Our upcoming event collection is being prepared. Verified event dates, authorized listings, ticket availability and prices will be published here when confirmed.</p>
+<div class="note">No unverified events or ticket offers</div>
+</section>
+
+<section class="categories">
+<div class="category"><h3>Live Concerts</h3><p>Premium music experiences</p></div>
+<div class="category"><h3>Private Occasions</h3><p>Exclusive event invitations</p></div>
+<div class="category"><h3>Meet & Greet</h3><p>Memorable fan experiences</p></div>
+</section>
+</main>
+
+<footer>
+<div class="logo">VELORA</div>
+<p>Direct Access to Global Icons.</p>
+<p style="margin-top:12px">© 2026 VELORA. All rights reserved.</p>
+</footer>
+
+<script>
+function chooseFilter(button,category){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+const area=document.getElementById('eventArea');
+area.querySelector('h3').textContent=category==='All Events'?'New Experiences Are Coming':category+' Coming Soon';
+area.querySelector('p').textContent='There are currently no published, verified listings in this category. Confirmed event details and ticket availability will appear here when ready.';
+}
+</script>
+</body>
+</html>
