@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exclusive Experiences | VELORA</title>
+<meta name="description" content="Discover exclusive celebrity experiences, private dinners, meet and greets, virtual calls and luxury getaways with VELORA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#d6ad60;
+  --black:#080808;
+  --white:#f7f4ed;
+  --muted:#aaa49a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+}
+a{color:inherit;text-decoration:none}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,8,8,.95);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid rgba(214,173,96,.2);
+  padding:17px 6%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;letter-spacing:5px;color:var(--gold);
+}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a{font-size:12px;color:#ddd;transition:.3s}
+nav a:hover,nav a.active{color:var(--gold)}
+
+.hero{
+  min-height:480px;
+  display:flex;align-items:center;
+  padding:90px 8%;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.48),rgba(0,0,0,.86)),
+    linear-gradient(0deg,#080808,transparent 55%),
+    url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero-content{max-width:680px}
+.eyebrow{
+  color:var(--gold);font-size:10px;
+  letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:20px;
+}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(50px,8vw,86px);
+  font-weight:500;line-height:1;
+  margin-bottom:22px;
+}
+h1 span{color:var(--gold);font-style:italic}
+.hero p{
+  max-width:540px;color:#d0cbc2;
+  font-size:14px;line-height:1.9;
+}
+.hero-button{
+  display:inline-block;margin-top:30px;
+  background:var(--gold);color:#090909;
+  padding:15px 24px;font-size:10px;
+  font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;
+}
+.hero-button:hover{background:#f0d49b}
+
+main{max-width:1250px;margin:auto;padding:75px 6% 100px}
+.intro{text-align:center;max-width:720px;margin:0 auto 45px}
+.intro h2,.private-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:45px;font-weight:500;
+}
+.intro p{
+  color:var(--muted);font-size:13px;
+  line-height:1.9;margin-top:13px;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:25px;
+}
+.experience{
+  background:#111;
+  border:1px solid rgba(214,173,96,.17);
+  overflow:hidden;transition:.3s;
+}
+.experience:hover{
+  transform:translateY(-5px);
+  border-color:var(--gold);
+}
+.experience-image{
+  height:290px;position:relative;
+  background:linear-gradient(135deg,#282219,#080808);
+  overflow:hidden;
+}
+.experience-image img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;transition:transform .5s;
+}
+.experience:hover img{transform:scale(1.04)}
+.number{
+  position:absolute;top:18px;left:18px;
+  color:#090909;background:var(--gold);
+  padding:8px 12px;font-size:10px;
+  letter-spacing:2px;
+}
+.details{padding:25px}
+.details small{
+  color:var(--gold);font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.details h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:500;
+  margin:10px 0;
+}
+.details p{
+  color:var(--muted);font-size:12px;
+  line-height:1.8;min-height:65px;
+}
+.details-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin-top:22px;
+}
+.availability{color:#c7c0b4;font-size:10px}
+.enquire{
+  display:inline-block;border:1px solid var(--gold);
+  color:var(--gold);padding:12px 16px;
+  font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;white-space:nowrap;
+  transition:.2s;
+}
+.enquire:hover{background:var(--gold);color:#090909}
+
+.private-section{
+  margin-top:75px;padding:45px 30px;
+  text-align:center;
+  border:1px solid rgba(214,173,96,.25);
+  background:linear-gradient(135deg,#15120d,#090909);
+}
+.private-section p{
+  max-width:650px;margin:15px auto 25px;
+  color:var(--muted);font-size:13px;line-height:1.9;
+}
+.private-section a{
+  display:inline-block;background:var(--gold);
+  color:#090909;padding:14px 23px;
+  font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;font-weight:700;
+}
+.trust{
+  margin-top:35px;text-align:center;
+  color:var(--muted);font-size:11px;line-height:1.9;
+}
+.trust strong{color:var(--gold)}
+footer{
+  border-top:1px solid rgba(214,173,96,.2);
+  padding:35px 6%;text-align:center;
+  color:#888;font-size:11px;line-height:2;
+}
+footer span{color:var(--gold);letter-spacing:3px}
+
+@media(max-width:750px){
+  header{align-items:flex-start;flex-direction:column}
+  nav{gap:13px}
+  .hero{min-height:420px;padding:75px 7%}
+  main{padding:55px 5% 75px}
+  .grid{grid-template-columns:1fr}
+  .experience-image{height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">VELORA</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="celebrities.html">Celebrities</a>
+    <a href="events.html">Events</a>
+    <a href="shop.html">Collections</a>
+    <a class="active" href="experiences.html">Experiences</a>
+    <a href="account.html">Account</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Beyond Ordinary Access</div>
+    <h1>Moments That Become <span>Memories.</span></h1>
+    <p>
+      Discover extraordinary experiences designed to bring fans
+      closer to the people they admire. From intimate encounters
+      to exclusive private occasions, experience something exceptional.
+    </p>
+    <a class="hero-button" href="#experiences">Explore Experiences</a>
+  </div>
+</section>
+
+<main id="experiences">
+
+  <section class="intro">
+    <div class="eyebrow">The VELORA Experience Collection</div>
+    <h2>Choose Your Experience</h2>
+    <p>
+      Every experience is subject to availability, celebrity or
+      authorized representative approval, and final confirmation.
+      Submit an enquiry to begin.
+    </p>
+  </section>
+
+  <section class="grid">
+
+    <article class="experience">
+      <div class="experience-image">
+        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=85" alt="Exclusive meet and greet setting">
+        <span class="number">01 / MEET & GREET</span>
+      </div>
+      <div class="details">
+        <small>Personal Encounter</small>
+        <h3>Meet & Greet</h3>
+        <p>
+          Submit a request for an exclusive opportunity to meet
+          a celebrity in person, subject to confirmed availability
+          and authorization.
+        </p>
+        <div class="details-bottom">
+          <span class="availability">Availability by confirmation</span>
+          <a class="enquire" href="booking.html?experience=Meet%20%26%20Greet">Enquire Now</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="experience">
+      <div class="experience-image">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85" alt="Elegant private dining table">
+        <span class="number">02 / PRIVATE DINNER</span>
+      </div>
+      <div class="details">
+        <small>Fine Dining</small>
+        <h3>Private Dinner</h3>
+        <p>
+          Explore the possibility of an intimate dining occasion
+          with a celebrity in a carefully arranged private setting.
+        </p>
+        <div class="details-bottom">
+          <span class="availability">By special arrangement</span>
+          <a class="enquire" href="booking.html?experience=Private%20Dinner">Enquire Now</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="experience">
+      <div class="experience-image">
+        <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1000&q=85" alt="Virtual video conversation">
+        <span class="number">03 / VIRTUAL CALL</span>
+      </div>
+      <div class="details">
+        <small>Personal Connection</small>
+        <h3>Virtual Video Call</h3>
+        <p>
+          Request a personal video conversation with your favourite
+          celebrity, subject to their availability and approval.
+        </p>
+        <div class="details-bottom">
+          <span class="availability">Scheduled upon approval</span>
+          <a class="enquire" href="booking.html?experience=Virtual%20Video%20Call">Enquire Now</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="experience">
+      <div class="experience-image">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=85" alt="Live event performance">
+        <span class="number">04 / EVENT APPEARANCE</span>
+      </div>
+      <div class="details">
+        <small>Special Occasions</small>
+        <h3>Event Appearance</h3>
+        <p>
+          Submit an enquiry for a celebrity appearance at a private
+          celebration, corporate occasion or special event.
+        </p>
+        <div class="details-bottom">
+          <span class="availability">Subject to contract</span>
+          <a class="enquire" href="booking.html?experience=Event%20Appearance">Enquire Now</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="experience">
+      <div class="experience-image">
+        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85" alt="Luxury private getaway">
+        <span class="number">05 / LUXURY GETAWAY</span>
+      </div>
+      <div class="details">
+        <small>Luxury & Escape</small>
+        <h3>Luxury Getaway</h3>
+        <p>
+          Enquire about premium travel and getaway experiences
+          arranged around your preferences and confirmed availability.
+        </p>
+        <div class="details-bottom">
+          <span class="availability">Custom arrangements</span>
+          <a class="enquire" href="booking.html?experience=Luxury%20Getaway">Enquire Now</a>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="private-section">
+    <div class="eyebrow">A World of Possibilities</div>
+    <h2>Have Something Special in Mind?</h2>
+    <p>
+      Tell us about the experience you would love to arrange.
+      Our team can review your request and advise on the next steps.
+      No experience is confirmed until availability, authorization
+      and all arrangements have been agreed.
+    </p>
+    <a href="booking.html">Make a Private Enquiry</a>
+  </section>
+
+  <div class="trust">
+    <strong>THE VELORA COMMITMENT</strong><br>
+    All experiences require confirmation from the celebrity or an
+    authorized representative. An enquiry does not guarantee access
+    or availability. Payment arrangements are provided only after
+    the request has been reviewed and accepted.
+  </div>
+
+</main>
+
+<footer>
+  <span>VELORA</span><br>
+  Direct Access to Global Icons.<br>
+  © 2026 VELORA. All rights reserved.
+</footer>
+
+</body>
+</html>
